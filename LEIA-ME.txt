@@ -1,0 +1,37 @@
+SITE DO TATUADOR - COMO COLOCAR NO AR NA VERCEL
+================================================
+
+1) SUBIR O PROJETO
+   - Crie um repositório no GitHub e envie todos os arquivos desta pasta.
+   - Na Vercel: Add New > Project > escolha o repositório > Deploy.
+     (Não precisa mudar nenhuma configuração de build.)
+
+2) CONECTAR O ARMAZENAMENTO DAS FOTOS (Vercel Blob)
+   - No projeto, abra a aba "Storage" > Create > Blob.
+   - Escolha acesso PÚBLICO e conecte ao projeto.
+   - Isso cria sozinho a variável BLOB_READ_WRITE_TOKEN.
+
+3) CRIAR A SENHA DO PAINEL
+   - Settings > Environment Variables > adicione:
+       Nome:  ADMIN_PASSWORD
+       Valor: tatuador   (a senha do painel; para mais segurança use uma mais forte)
+   - Depois vá em Deployments > ... > Redeploy para a senha valer.
+
+4) USAR
+   - Site:   https://SEU-DOMINIO.vercel.app
+   - No COMPUTADOR: com o site aberto, aperte Ctrl + Alt + T. O painel abre por cima do site.
+   - No CELULAR: toque no microfone pequeno no canto inferior esquerdo e diga "admintatoo".
+     (precisa permitir o microfone; funciona melhor no Chrome)
+   - Também abre direto em https://SEU-DOMINIO.vercel.app/admin
+     Entre com a senha, escolha várias fotos de uma vez e toque em "Enviar".
+     As fotos aparecem na seção Trabalhos (a mais nova primeiro).
+     Para remover, toque em "Apagar" na foto, dentro do painel.
+
+TESTAR NO COMPUTADOR (opcional)
+   - Instale o Node e rode:  npm i -g vercel  e depois  vercel dev
+   - O Live Server NÃO roda o painel, porque ele precisa das funções da pasta /api.
+
+PARA TROCAR
+   - Textos: index.html          - Cores: topo do css/style.css
+   - Frases da ficha no fundo e desenhos: js/main.js (SRC e SHAPES)
+   - WhatsApp: procure 5561993880179 no index.html

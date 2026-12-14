@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel | afr00tatt00</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm">
+<header class="adm-top">
+  <a class="brand" href="/"><img src="assets/logo.png" alt=""><span>afr00tatt00</span></a>
+  <button id="sair" class="btn btn-ghost btn-sm" hidden>Sair</button>
+</header>
+
+<main class="adm-wrap">
+  <section id="login" class="card">
+    <h1>Painel de fotos</h1>
+    <p>Entre com a senha para adicionar ou remover fotos da galeria do site.</p>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password">
+    <button id="entrar" class="btn">Entrar</button>
+    <p id="erroLogin" class="msg erro" role="alert"></p>
+  </section>
+
+  <div id="painel" hidden>
+    <section class="card">
+      <h2>Adicionar fotos</h2>
+      <p>Escolha várias fotos de uma vez. Elas aparecem em Trabalhos assim que o envio terminar.</p>
+      <label id="drop" class="drop" for="arquivos">
+        <strong>Toque para escolher as fotos</strong>
+        <span>ou arraste os arquivos para cá (JPG, PNG ou WebP)</span>
+      </label>
+      <input id="arquivos" type="file" accept="image/*" multiple hidden>
+      <div id="previas" class="grid"></div>
+      <div class="linha">
+        <button id="enviar" class="btn" disabled>Enviar fotos</button>
+        <button id="limpar" class="btn btn-ghost" hidden>Limpar seleção</button>
+      </div>
+      <p id="status" class="msg" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Fotos no site <span id="total"></span></h2>
+      <div id="noSite" class="grid"></div>
+      <p id="vazio" class="msg" hidden>Nenhuma foto enviada ainda.</p>
+    </section>
+  </div>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>
